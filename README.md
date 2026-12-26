@@ -189,7 +189,7 @@ CD  → Trigger Render deploy with the exact SHA-tagged image
 Render pulls the fresh image → starts new container → health check passes
     │
     ▼
-Old container instance replaced — zero-downtime rolling deploy
+Old container instance replaced — zero-downtime rolling deploy.
 ```
 
 - **Registry:** [`ghcr.io/<owner>/agentic-chatbot`](https://ghcr.io) — images tagged both `:latest` and `:<commit-sha>`
