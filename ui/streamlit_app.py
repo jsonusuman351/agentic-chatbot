@@ -18,7 +18,7 @@ BOT_AVATAR = '🤖'
 
 # name -> (primary, secondary, accent, soft background)
 THEMES = {
-    '🌊 Ocean': ('#0ea5e9', '#6366f1', '#22d3ee', '#eef6ff'),
+    '🪵 Terracotta': ('#8f4e3c', '#5e2b25', '#c98a76', '#f7f1ee'),
     '🌅 Sunset': ('#f97316', '#ec4899', '#facc15', '#fff5ee'),
     '🌿 Forest': ('#10b981', '#059669', '#a3e635', '#effcf5'),
     '🔮 Neon': ('#a855f7', '#ec4899', '#22d3ee', '#f7f0ff'),
@@ -28,9 +28,9 @@ THEMES = {
 # tool name -> (icon, color)
 TOOL_STYLES = {
     'calculator': ('🧮', '#f59e0b'),
-    'current_time': ('🕒', '#3b82f6'),
-    'get_current_time': ('🕒', '#3b82f6'),
-    'time': ('🕒', '#3b82f6'),
+    'current_time': ('🕒', '#8f4e3c'),
+    'get_current_time': ('🕒', '#8f4e3c'),
+    'time': ('🕒', '#8f4e3c'),
     'weather': ('⛅', '#06b6d4'),
     'get_weather': ('⛅', '#06b6d4'),
 }
@@ -38,7 +38,7 @@ DEFAULT_TOOL_STYLE = ('🔧', '#8b5cf6')
 
 EXAMPLE_PROMPTS = [
     ('🧮', 'Calculator', 'What is (125 * 48) / 6 + 77?', '#f59e0b'),
-    ('🕒', 'World clock', 'What is the current time in Tokyo?', '#3b82f6'),
+    ('🕒', 'World clock', 'What is the current time in Tokyo?', '#8f4e3c'),
     ('⛅', 'Weather', 'What is the weather in Indore right now?', '#06b6d4'),
     ('🔗', 'Multi-tool', 'What is the weather in Delhi and what time is it there?', '#ec4899'),
 ]
@@ -67,7 +67,7 @@ def init_state():
         'backend_status': None,
         'toast': None,
         'balloons': False,
-        'theme': '🌊 Ocean',
+        'theme': '🪵 Terracotta',
     }
     for key, value in defaults.items():
         if key not in st.session_state:
@@ -98,16 +98,17 @@ def inject_css(theme_name):
                 --soft: {soft};
             }}
             .block-container {{ padding-top: 1.5rem; max-width: 820px; }}
+            .stApp {{
+                background: linear-gradient(145deg, #fffdfb 0%, var(--soft) 100%);
+            }}
 
             /* Animated hero */
             .hero {{
                 padding: 1.4rem 1.6rem;
                 border-radius: 20px;
-                background: linear-gradient(120deg, var(--primary), var(--secondary), var(--accent));
-                background-size: 300% 300%;
-                animation: gradientShift 10s ease infinite;
+                background: linear-gradient(120deg, var(--secondary), var(--primary), var(--accent));
                 color: white;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+                box-shadow: 0 12px 28px rgba(94,43,37,0.16);
                 margin-bottom: 1rem;
             }}
             .hero h1 {{ margin: 0; font-size: 2rem; color: white; }}
@@ -187,6 +188,22 @@ def inject_css(theme_name):
             }}
             section[data-testid="stSidebar"] > div {{
                 background: linear-gradient(180deg, var(--soft), transparent 60%);
+                border-right: 1px solid rgba(94,43,37,0.08);
+            }}
+            section[data-testid="stSidebar"] [role="switch"][aria-checked="true"] {{
+                background: var(--primary) !important;
+            }}
+            div[data-testid="stSelectbox"] > div {{
+                border-radius: 10px;
+            }}
+            div[data-testid="stChatInput"] {{
+                border-radius: 16px;
+            }}
+            [data-testid="stFormSubmitButton"] button,
+            .stButton > button[kind="primary"] {{
+                background: var(--primary);
+                border-color: var(--primary);
+                color: white;
             }}
         </style>
         """,
